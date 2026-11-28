@@ -40,7 +40,7 @@ npm run dev    # dev server with mock context
 ## Hard rules
 
 - No secrets in the repo.
-- Never merge, tag, or push to `main`.
+- Agents may merge their own PRs (squash) after CI is green and an agent review found no blocking issue. Agents never tag, release, push to main directly, or change production.
 - The theme name `arffornia` is referenced by infra (`login_theme` in `infra/terraform/main.tf`): renaming it must ship
   with the infra change (decision in #18).
 
