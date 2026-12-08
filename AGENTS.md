@@ -40,7 +40,8 @@ npm run dev    # dev server with mock context
 ## Hard rules
 
 - No secrets in the repo.
-- Agents may merge their own PRs (squash) after CI is green and an agent review found no blocking issue. Agents never tag, release, push to main directly, or change production.
+- Agents may merge their own PR after green CI and an `/arffornia:review` stamp (owner decision 2026-11-07, docs/decisions/log.md). Tags, releases and production changes are the owner's.
+- Owner decisions: docs/decisions/log.md in Arffornia/docs.
 - The theme name `arffornia` is referenced by infra (`login_theme` in `infra/terraform/main.tf`): renaming it must ship
   with the infra change (decision in #18).
 
