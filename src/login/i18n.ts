@@ -22,6 +22,7 @@ const { I18nProvider, useI18n } = i18nBuilder
             loginAccountTitle: "Sign in to your account",
             registerTitle: "Register a new account",
             email: "Email",
+            usernameOrEmail: "Username or email",
             noAccount: "Don't have an account?",
             doRegister: "Sign up",
             "organization.selectTitle": "Choose your organization",
