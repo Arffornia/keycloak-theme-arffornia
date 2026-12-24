@@ -33,7 +33,7 @@ export function Template(props: TemplateProps) {
     const { documentTitle, bodyClassName } = props;
 
     const { kcContext } = useKcContext();
-    const { msgStr } = useI18n();
+    const { msg, msgStr } = useI18n();
     const { kcClsx } = useKcClsx();
 
     useEffect(() => {
@@ -57,20 +57,13 @@ export function Template(props: TemplateProps) {
     // useApplyThemePreset is not called: it would override the --arf-* palette with the shadcn presets.
 
     return (
-        <div className="grid min-h-svh lg:grid-cols-2 ">
-            <div className="flex flex-col gap-4 px-0 py-0 pb-6 lg:p-6 lg:md:p-10 lg:pt-10 min-h-screen lg:min-h-0">
-                <TemplateTopBar />
-
-                <div className="flex flex-1 items-start lg:items-center justify-center flex-col ">
-                    <div className="w-full max-w-xl">
-                        <TemplateContent {...props} />
-                    </div>
-                </div>
-            </div>
-
-            <div className="relative hidden lg:block">
-                <FactoryLine />
-            </div>
+        <div className="arf-page">
+            <TemplateTopBar />
+            <FactoryLine />
+            <main className="arf-main">
+                <TemplateContent {...props} />
+                <p className="arf-welcome">{msg("welcomeMessage")}</p>
+            </main>
         </div>
     );
 }

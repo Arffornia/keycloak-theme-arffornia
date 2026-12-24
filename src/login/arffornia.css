@@ -2,15 +2,23 @@
 
 /*
  * Arffornia art direction on top of the shadcn tokens of index.css.
- * Palette and fonts: the generated design tokens (src/tokens.css, copied from Arffornia_Assets ui/tokens).
+ * Palette, shapes and fonts follow Arffornia_Website public/css/ui.css (--ui-*), which the launcher shares:
+ * --background is also the page colour the scene videos are rendered on, so change both together.
  * Selectors are one notch more specific than index.css so the order of the two files does not matter.
  */
 
 @font-face {
-    font-family: "Montserrat";
-    font-weight: 100 900;
+    font-family: "Instrument Sans";
+    font-weight: 400 700;
     font-display: swap;
-    src: url("./assets/da/fonts/Montserrat-latin.woff2") format("woff2");
+    src: url("./assets/da/fonts/InstrumentSans.woff2") format("woff2");
+}
+
+@font-face {
+    font-family: "Barlow Condensed";
+    font-weight: 600;
+    font-display: swap;
+    src: url("./assets/da/fonts/BarlowCondensed-600.woff2") format("woff2");
 }
 
 @font-face {
@@ -27,72 +35,323 @@
 }
 
 html:root {
-    --font-sans: var(--arf-font-body);
+    --font-sans: "Instrument Sans", var(--arf-font-body);
     --font-mono: var(--arf-font-mono);
+    --font-button: "Barlow Condensed", var(--arf-font-display);
+    --radius: 0px;
 
-    --arf-teal: var(--arf-color-brand-teal-deep);
-    --arf-warn: #b7791f;
-    --arf-panel: var(--arf-color-plum-100);
-
-    --background: var(--arf-color-plum-50);
-    --foreground: var(--arf-color-plum-850);
-    --card: #ffffff;
-    --card-foreground: var(--arf-color-plum-850);
-    --popover: #ffffff;
-    --popover-foreground: var(--arf-color-plum-850);
-    /* Dark text on the brand orange: white on #ff7300 fails WCAG AA. */
+    --background: #f5eef1;
+    --foreground: #2a1d2c;
+    --card: #fffafc;
+    --card-foreground: #2a1d2c;
+    --popover: #fffafc;
+    --popover-foreground: #2a1d2c;
     --primary: var(--arf-color-brand-orange);
-    --primary-foreground: var(--arf-color-plum-950);
-    --secondary: var(--arf-color-plum-100);
-    --secondary-foreground: var(--arf-color-plum-850);
-    --muted: var(--arf-color-plum-100);
-    --muted-foreground: var(--arf-color-plum-700);
-    --accent: var(--arf-color-plum-100);
-    --accent-foreground: var(--arf-color-plum-850);
-    --border: var(--arf-color-plum-200);
-    --input: var(--arf-color-plum-200);
-    --ring: var(--arf-color-brand-teal-deep);
+    /* Dark text on the brand orange: white on #ff7300 fails WCAG AA. */
+    --primary-foreground: #1a0900;
+    --secondary: #efe4ea;
+    --secondary-foreground: #2a1d2c;
+    --muted: #efe4ea;
+    --muted-foreground: #64505f;
+    --accent: #e3d4dc;
+    --accent-foreground: #2a1d2c;
+    --border: rgba(70, 36, 58, 0.2);
+    --input: rgba(70, 36, 58, 0.45);
+    --ring: #c0500e;
+    --destructive: #b42323;
+
+    --arf-well: #f1e7ec;
+    --arf-raised: #e3d4dc;
+    --arf-eyebrow: #b0480b;
+    --arf-running: var(--arf-color-brand-teal-deep);
+    --arf-grid-line: rgba(70, 36, 58, 0.04);
+    --arf-chamfer: polygon(12px 0, calc(100% - 12px) 0, 100% 12px, 100% calc(100% - 12px), calc(100% - 12px) 100%, 12px 100%, 0 calc(100% - 12px), 0 12px);
+    --arf-cut: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+    --arf-cut-small: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px);
 }
 
 html.dark {
-    --arf-teal: var(--arf-color-brand-teal);
-    --arf-warn: var(--arf-color-state-warning);
-    --arf-panel: var(--arf-color-plum-900);
+    --background: #161017;
+    --foreground: #f2eaef;
+    --card: #1f1722;
+    --card-foreground: #f2eaef;
+    --popover: #1f1722;
+    --popover-foreground: #f2eaef;
+    --secondary: #291f2d;
+    --secondary-foreground: #f2eaef;
+    --muted: #291f2d;
+    --muted-foreground: #bcadb9;
+    --accent: #352939;
+    --accent-foreground: #f2eaef;
+    --border: rgba(236, 214, 226, 0.16);
+    --input: rgba(236, 214, 226, 0.36);
+    --ring: #ff9a3c;
+    --destructive: #ff6b6b;
 
-    --background: var(--arf-color-plum-950);
-    --foreground: var(--arf-color-plum-100);
-    --card: var(--arf-color-plum-850);
-    --card-foreground: var(--arf-color-plum-100);
-    --popover: var(--arf-color-plum-850);
-    --popover-foreground: var(--arf-color-plum-100);
-    --primary: var(--arf-color-brand-orange);
-    --primary-foreground: var(--arf-color-plum-950);
-    --secondary: var(--arf-color-plum-800);
-    --secondary-foreground: var(--arf-color-plum-100);
-    --muted: var(--arf-color-plum-800);
-    --muted-foreground: var(--arf-color-plum-300);
-    --accent: var(--arf-color-plum-800);
-    --accent-foreground: var(--arf-color-plum-100);
-    --border: var(--arf-color-plum-700);
-    --input: var(--arf-color-plum-700);
-    --ring: var(--arf-color-brand-teal);
+    --arf-well: #120c13;
+    --arf-raised: #352939;
+    --arf-eyebrow: #ff9a3c;
+    --arf-running: var(--arf-color-brand-teal);
+    --arf-grid-line: rgba(185, 169, 182, 0.03);
 }
 
 html body {
-    font-family: var(--font-sans);
+    font: 15px/1.6 var(--font-sans);
+    background:
+        repeating-linear-gradient(30deg, var(--arf-grid-line) 0 1px, transparent 1px 52px),
+        repeating-linear-gradient(150deg, var(--arf-grid-line) 0 1px, transparent 1px 52px),
+        var(--background);
 }
 
 html h1 {
-    font-family: var(--arf-font-display);
-    font-weight: 700;
-    letter-spacing: 0.01em;
+    font: 700 28px/1.15 var(--arf-font-display);
+    letter-spacing: -0.01em;
 }
 
-.arf-wordmark {
-    font-family: var(--arf-font-display);
-    font-weight: 700;
-    letter-spacing: -0.02em;
+/* Page: the bar of the site, the form on the left and the assembly line on the right; phones put the line on top. */
+.arf-page {
+    position: relative;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
 }
+
+.arf-topbar {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 16px 15px;
+}
+
+.arf-topbar::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: 3px;
+    opacity: 0.5;
+    background: repeating-linear-gradient(-45deg, var(--primary) 0 6px, transparent 6px 14px);
+}
+
+.arf-topbar__actions {
+    display: flex;
+    gap: 8px;
+}
+
+.arf-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font: 700 19px/1 var(--arf-font-display);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+@media (max-width: 419px) {
+    .arf-brand { font-size: 0; }
+}
+
+.arf-brand img {
+    width: 32px;
+    height: 32px;
+    image-rendering: pixelated;
+}
+
+.arf-scene {
+    --scene: min(100vw, 480px);
+    position: relative;
+    flex: none;
+    align-self: center;
+    width: var(--scene);
+    height: calc(var(--scene) * 0.6);
+    pointer-events: none;
+    mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent), linear-gradient(180deg, transparent, #000 16%, #000 80%, transparent);
+    mask-composite: intersect;
+}
+
+.arf-scene > * {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.arf-main {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 512px;
+    margin: 0 auto;
+    padding: 0 16px 32px;
+}
+
+.arf-welcome {
+    margin: 16px 4px 0;
+    font-size: 13px;
+    color: var(--muted-foreground);
+}
+
+@media (max-width: 1023px) and (max-height: 720px) {
+    .arf-scene { display: none; }
+    .arf-main { padding-top: 24px; }
+}
+
+@media (min-width: 1024px) {
+    .arf-topbar { padding: 16px 32px 19px; }
+
+    .arf-scene {
+        --scene: min(62vw, 116vh);
+        position: absolute;
+        top: 50%;
+        right: 0;
+        translate: 0 -50%;
+        height: var(--scene);
+        mask-image: linear-gradient(90deg, transparent, #000 16%), linear-gradient(180deg, transparent 2%, #000 18%, #000 78%, transparent 98%);
+    }
+
+    .arf-main {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        max-width: none;
+        width: min(480px, 38vw + 24px);
+        margin: 0;
+        margin-left: clamp(32px, 6vw, 160px);
+        padding: 32px 0;
+    }
+}
+
+@media (min-width: 2200px) and (min-height: 1100px) {
+    .arf-main { zoom: 1.3; }
+}
+
+/* Panel, eyebrow and controls: the chamfered shapes of the site. A clip-path cuts outlines, so rings are drawn inside. */
+html .arf-card {
+    gap: 20px;
+    padding: 28px 0;
+    border: 0;
+    box-shadow: inset 0 0 0 1px var(--border);
+    clip-path: var(--arf-chamfer);
+}
+
+html .arf-card .subtitle {
+    font: 400 13px/1.3 var(--font-sans);
+    white-space: nowrap;
+    color: var(--muted-foreground);
+}
+
+.arf-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+    font: 600 12px/1 var(--arf-font-display);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--arf-eyebrow);
+}
+
+html :is([data-slot="button"], [data-slot="dropdown-menu-trigger"]) {
+    border: 0;
+    box-shadow: none;
+    border-radius: 0;
+    clip-path: var(--arf-cut-small);
+}
+
+html :is([data-slot="button"], [data-slot="dropdown-menu-trigger"])[data-size="default"],
+html :is([data-slot="button"], [data-slot="dropdown-menu-trigger"])[data-size="lg"] {
+    font: 600 16px/1 var(--font-button);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+html :is([data-slot="button"], [data-slot="dropdown-menu-trigger"])[data-variant="default"] {
+    height: 46px;
+    font-size: 17px;
+    letter-spacing: 0.1em;
+    color: var(--primary-foreground);
+    background: linear-gradient(180deg, #ff9a3c, #ff7300 60%, #e86200);
+    clip-path: var(--arf-cut);
+}
+
+html :is([data-slot="button"], [data-slot="dropdown-menu-trigger"])[data-variant="default"]:hover { filter: brightness(1.08); }
+
+html :is([data-slot="button"], [data-slot="dropdown-menu-trigger"])[data-variant="outline"],
+html :is([data-slot="button"], [data-slot="dropdown-menu-trigger"])[data-variant="secondary"] {
+    color: var(--foreground);
+    background: var(--secondary);
+    box-shadow: inset 0 0 0 1px var(--border);
+}
+
+html :is([data-slot="button"], [data-slot="dropdown-menu-trigger"])[data-variant="outline"]:hover,
+html :is([data-slot="button"], [data-slot="dropdown-menu-trigger"])[data-variant="secondary"]:hover { background: var(--arf-raised); }
+
+html :is([data-slot="button"], [data-slot="dropdown-menu-trigger"]):focus-visible {
+    outline: none;
+    box-shadow: inset 0 0 0 2px var(--ring);
+}
+
+html :is([data-slot="button"], [data-slot="dropdown-menu-trigger"])[data-variant="default"]:focus-visible { box-shadow: inset 0 0 0 3px var(--primary-foreground); }
+
+html [data-slot="field-label"] {
+    font: 600 12px/1.3 var(--arf-font-display);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted-foreground);
+}
+
+html [data-slot="input"],
+html [data-slot="textarea"],
+html [data-slot="select-trigger"],
+html [data-slot="input-group"] {
+    min-height: 44px;
+    border: 0;
+    border-radius: 0;
+    background: var(--arf-well);
+    box-shadow: inset 0 0 0 1px var(--input);
+    clip-path: var(--arf-cut-small);
+    font-size: 16px;
+}
+
+html [data-slot="input"]:focus-visible,
+html [data-slot="textarea"]:focus-visible,
+html [data-slot="select-trigger"]:focus-visible,
+html [data-slot="input-group"]:has(input:focus-visible) { box-shadow: inset 0 0 0 2px var(--ring); }
+
+html [data-slot="input"][aria-invalid="true"],
+html [data-slot="input-group"]:has(input[aria-invalid="true"]) { box-shadow: inset 0 0 0 2px var(--destructive); }
+
+html [data-slot="input-group"] input {
+    background: transparent;
+    box-shadow: none;
+    clip-path: none;
+}
+
+html [data-slot="checkbox"] { border-radius: 0; }
+
+html [data-slot="alert"] {
+    border: 0;
+    border-radius: 0;
+    padding: 12px 16px;
+    background: var(--arf-well);
+    box-shadow: inset 0 0 0 1px currentColor;
+    clip-path: var(--arf-cut-small);
+}
+
+html [data-slot="alert-description"] { color: var(--foreground); }
+
+html .arf-card :not([data-slot="button"]) > a:not([data-slot="button"]) { color: var(--arf-eyebrow); }
+
+/* "Remember me" and "Forgot password": two lines rather than a cut sentence on the smallest phones. */
+html .arf-card form .flex.justify-between {
+    flex-wrap: wrap;
+    gap: 8px 16px;
+}
+
+html .arf-card form .flex.justify-between [data-slot="label"] { white-space: nowrap; }
 
 /* Codes the user types or copies: OTP inputs and recovery codes. */
 html [data-input-otp],
@@ -102,44 +361,29 @@ html #kc-recovery-codes-list {
 }
 
 /*
- * Status light on top of the card, the DA rule "state lights, not decoration":
- * idle = brand orange, running = teal pulse while a form submits or a passkey is awaited,
- * error = hazard stripes.
+ * Status light: the hazard mark of the eyebrow. Idle = orange, running = teal pulse while a form submits or a passkey
+ * is awaited, error = red.
  */
 .arf-status-light {
-    height: 4px;
-    background: var(--arf-color-brand-orange);
-    transition: background-color 200ms ease;
+    width: 24px;
+    height: 8px;
+    flex: none;
+    color: var(--primary);
+    background: repeating-linear-gradient(-45deg, currentColor 0 5px, transparent 5px 10px);
+    transition: color 200ms ease;
 }
 
 .arf-status-light[data-state="running"] {
-    background: var(--arf-teal);
+    color: var(--arf-running);
     animation: arf-pulse 1.2s ease-in-out infinite;
 }
 
-.arf-status-light[data-state="error"] {
-    background: repeating-linear-gradient(
-        -45deg,
-        var(--arf-warn) 0 8px,
-        var(--foreground) 8px 16px
-    );
-    animation: arf-stripes 0.8s linear 2;
-}
+.arf-status-light[data-state="error"] { color: var(--destructive); }
 
 @keyframes arf-pulse {
-    50% {
-        opacity: 0.35;
-    }
-}
-
-@keyframes arf-stripes {
-    to {
-        background-position: 22.6px 0;
-    }
+    50% { opacity: 0.35; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .arf-status-light {
-        animation: none !important;
-    }
+    .arf-status-light { animation: none !important; }
 }

@@ -22,7 +22,6 @@ import { useI18n } from "../../i18n";
 import { useKcContext } from "../../KcContext";
 import type { TemplateProps } from "./Template";
 import "../../arffornia.css";
-import craftingTable from "../../assets/da/crafting-table.png";
 import { StatusLight } from "./StatusLight";
 
 type TemplateContentProps = TemplateProps;
@@ -48,7 +47,7 @@ export function TemplateContent(props: TemplateContentProps) {
         auth.showUsername &&
         !auth.showResetCredentials
     ) ? (
-        <h1 className="text-xl">{headerNode}</h1>
+        <h1>{headerNode}</h1>
     ) : (
         <div id="kc-username" className="flex items-center justify-between gap-2">
             <div className="flex gap-4 items-center">
@@ -86,24 +85,19 @@ export function TemplateContent(props: TemplateContentProps) {
     );
 
     return (
-        <Card className="relative overflow-hidden shadow-none bg-transparent lg:bg-card border-0 lg:rounded-lg lg:border lg:shadow-sm rounded-t-2xl">
-            <StatusLight />
+        <Card className="arf-card">
             <CardHeader>
+                <p className="arf-eyebrow">
+                    <StatusLight />
+                    Arffornia ID
+                </p>
                 <CardTitle>
-                    <div className="lg:hidden relative mt-8">
-                        <div className="flex flex-col items-center justify-center gap-3">
-                            <div className="mb-4 flex items-center gap-3">
-                                <img src={craftingTable} alt="" className="h-10 w-10" />
-                                <span className="arf-wordmark text-3xl">Arffornia</span>
-                            </div>
-                        </div>
-                    </div>
                     {displayRequiredFields ? (
                         <div className="flex items-center justify-between gap-2">
                             <div>{titleNode}</div>
                             <div>
                                 <span className="subtitle">
-                                    <span className="text-red-500" aria-hidden="true">
+                                    <span className="text-destructive" aria-hidden="true">
                                         *
                                     </span>
                                     {msg("requiredFields")}

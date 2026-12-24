@@ -1,74 +1,45 @@
 import { useTheme } from "@/login/components/ui/ThemeProvider";
-import { useI18n } from "@/login/i18n";
 import { useEffect, useState } from "react";
-import craftingTable from "../../assets/da/crafting-table.png";
 import maquettePoster from "../../assets/da/login.maquette.jpg";
 import maquetteLoop from "../../assets/da/login.maquette.webm";
 import nightPoster from "../../assets/da/login.night.jpg";
 import nightLoop from "../../assets/da/login.night.webm";
 
 const reducedMotionQuery = "(prefers-reduced-motion: reduce)";
+// Same width as the two-column layout in arffornia.css.
+const wideQuery = "(min-width: 1024px)";
 
-function usePrefersReducedMotion() {
-    const [prefersReducedMotion, setPrefersReducedMotion] = useState(
-        () => window.matchMedia(reducedMotionQuery).matches
-    );
+function useMediaQuery(query: string) {
+    const [matches, setMatches] = useState(() => window.matchMedia(query).matches);
 
     useEffect(() => {
-        const media = window.matchMedia(reducedMotionQuery);
-        const onChange = () => setPrefersReducedMotion(media.matches);
+        const media = window.matchMedia(query);
+        const onChange = () => setMatches(media.matches);
         media.addEventListener("change", onChange);
         return () => media.removeEventListener("change", onChange);
-    }, []);
+    }, [query]);
 
-    return prefersReducedMotion;
+    return matches;
 }
 
-/** The launcher's factory line, looping behind the brand. Desktop only: the parent hides it below lg. */
+/** The assembly line of the website and the launcher. Phones and reduced motion get the still picture. */
 export function FactoryLine() {
     const { resolvedTheme } = useTheme();
-    const { msg } = useI18n();
-    const prefersReducedMotion = usePrefersReducedMotion();
+    const prefersReducedMotion = useMediaQuery(reducedMotionQuery);
+    const isWide = useMediaQuery(wideQuery);
 
     const isDark = resolvedTheme === "dark";
     const poster = isDark ? nightPoster : maquettePoster;
     const loop = isDark ? nightLoop : maquetteLoop;
 
     return (
-        <div className="relative h-full overflow-hidden" style={{ background: "var(--arf-panel)" }}>
-            {prefersReducedMotion ? (
-                <img src={poster} alt="" className="absolute inset-0 h-full w-full object-cover object-top" />
+        <div className="arf-scene" aria-hidden="true">
+            {prefersReducedMotion || !isWide ? (
+                <img src={poster} alt="" />
             ) : (
-                <video
-                    // A new element per look, so switching theme restarts on the right file.
-                    key={loop}
-                    className="absolute inset-0 h-full w-full object-cover object-top"
-                    src={loop}
-                    poster={poster}
-                    autoPlay
-                    muted
-                    loop
-                    playsInline
-                    preload="auto"
-                    aria-hidden="true"
-                />
+                // A new element per look, so switching theme restarts on the right file.
+                <video key={loop} src={loop} poster={poster} autoPlay muted loop playsInline preload="auto" />
             )}
-
-            <div
-                className="absolute inset-x-0 bottom-0 h-1/2"
-                style={{
-                    background:
-                        "linear-gradient(to top, var(--arf-panel) 10%, transparent)"
-                }}
-            />
-
-            <div className="absolute inset-x-0 bottom-0 flex flex-col gap-3 p-10">
-                <div className="flex items-center gap-3">
-                    <img src={craftingTable} alt="" className="h-12 w-12" />
-                    <span className="arf-wordmark text-4xl text-foreground">Arffornia</span>
-                </div>
-                <p className="max-w-md text-muted-foreground">{msg("welcomeMessage")}</p>
-            </div>
         </div>
     );
 }
