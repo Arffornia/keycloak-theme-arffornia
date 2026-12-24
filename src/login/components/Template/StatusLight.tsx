@@ -6,7 +6,7 @@ type State = "idle" | "running" | "error";
 // Pages where the browser is waiting for a security key or a passkey.
 const waitingForKeyPages = new Set(["webauthn-authenticate.ftl", "webauthn-register.ftl"]);
 
-/** The card's status light. See .arf-status-light in arffornia.css. */
+/** The hazard mark before the card's eyebrow, also its status light. See .arf-status-light in arffornia.css. */
 export function StatusLight() {
     const { kcContext } = useKcContext();
 
@@ -26,8 +26,8 @@ export function StatusLight() {
     }, []);
 
     return (
-        <div
-            className="arf-status-light absolute inset-x-0 top-0 hidden lg:block"
+        <span
+            className="arf-status-light"
             data-state={state}
             aria-hidden="true"
         />
