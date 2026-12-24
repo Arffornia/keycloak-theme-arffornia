@@ -93,7 +93,7 @@ export function TemplateContent(props: TemplateContentProps) {
                 </p>
                 <CardTitle>
                     {displayRequiredFields ? (
-                        <div className="flex items-center justify-between gap-2">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
                             <div>{titleNode}</div>
                             <div>
                                 <span className="subtitle">

@@ -296,7 +296,8 @@ html :is([data-slot="button"], [data-slot="dropdown-menu-trigger"]):focus-visibl
 
 html :is([data-slot="button"], [data-slot="dropdown-menu-trigger"])[data-variant="default"]:focus-visible { box-shadow: inset 0 0 0 3px var(--primary-foreground); }
 
-html [data-slot="field-label"] {
+html [data-slot="field-label"],
+html label[for="otp"] {
     font: 600 12px/1.3 var(--arf-font-display);
     letter-spacing: 0.1em;
     text-transform: uppercase;
@@ -352,6 +353,15 @@ html .arf-card form .flex.justify-between {
 }
 
 html .arf-card form .flex.justify-between [data-slot="label"] { white-space: nowrap; }
+
+html [data-slot="input-otp-slot"] {
+    width: 44px;
+    height: 48px;
+    border-radius: 0;
+    background: var(--arf-well);
+}
+
+html [data-slot="input-otp-slot"][data-active="true"] { box-shadow: inset 0 0 0 1px var(--ring); }
 
 /* Codes the user types or copies: OTP inputs and recovery codes. */
 html [data-input-otp],
