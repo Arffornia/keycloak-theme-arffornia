@@ -40,21 +40,21 @@ const { I18nProvider, useI18n } = i18nBuilder
             emailPlaceholder: "Enter your email",
             passwordPlaceholder: "Enter your password",
             newPasswordPlaceholder: "Enter your new password",
-            confirmPasswordPlaceholder: "Confirm your password"
+            confirmPasswordPlaceholder: "Confirm your password",
         },
         fr: {
             welcomeMessage:
                 "Bienvenue sur Arffornia ID. Une seule connexion pour tous les services Arffornia.",
-            loginAccountTitle: "Connectez-vous à votre compte",
+            loginAccountTitle: "Connecte-toi à ton compte",
             registerTitle: "Créer un nouveau compte",
             email: "E-mail",
             usernameOrEmail: "Nom d'utilisateur ou e-mail",
-            loginOtpOneTime: "Code de votre application d'authentification",
+            loginOtpOneTime: "Code de ton application d'authentification",
             doRegister: "S'inscrire",
-            noAccount: "Vous n'avez pas de compte ?",
-            "organization.selectTitle": "Choisissez votre organisation",
+            noAccount: "Tu n'as pas de compte ?",
+            "organization.selectTitle": "Choisis ton organisation",
             "organization.pickPlaceholder":
-                "Sélectionnez une organisation pour continuer",
+                "Choisis une organisation pour continuer",
             "identity-provider-login-last-used": "Dernière utilisation",
             homeLabel: "Accueil",
             themeLabel: "Thème de couleur",
@@ -62,13 +62,14 @@ const { I18nProvider, useI18n } = i18nBuilder
             themeLight: "Clair",
             themeDark: "Sombre",
             attemptedUsernameLoggingInAs: "Connexion en tant que",
-            usernamePlaceholder: "Entrez votre nom d'utilisateur",
-            usernameOrEmailPlaceholder: "Entrez votre nom d'utilisateur ou votre e-mail",
-            emailPlaceholder: "Entrez votre e-mail",
-            passwordPlaceholder: "Entrez votre mot de passe",
-            newPasswordPlaceholder: "Entrez votre nouveau mot de passe",
-            confirmPasswordPlaceholder: "Confirmez votre mot de passe"
-        }
+            usernamePlaceholder: "Entre ton nom d'utilisateur",
+            usernameOrEmailPlaceholder:
+                "Entre ton nom d'utilisateur ou ton e-mail",
+            emailPlaceholder: "Entre ton e-mail",
+            passwordPlaceholder: "Entre ton mot de passe",
+            newPasswordPlaceholder: "Entre ton nouveau mot de passe",
+            confirmPasswordPlaceholder: "Confirme ton mot de passe",
+        },
     })
     .build();
 
